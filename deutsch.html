@@ -1695,7 +1695,7 @@ function runQuiz(cfg){
       $('rOk').onclick=()=>{if(done)return;done=true;score++;addStar();const p=praise();say(okPart(it)+p);owl(p);confetti(8);finishItem(true,1300)};
       $('rNo').onclick=()=>{if(done)return;done=true;finishItem(false,0)};
     }
-    main.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(!it.custom)main.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
       if(done)return;
       const o=it.options[+b.dataset.i];
       if(o.correct){

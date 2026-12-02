@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#0a0b14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zvedavko 9">
+<title>Zvedavko 9 – príprava na Testovanie 9</title>
+<style>
+:root{
+  --bg:#0a0b14; --bg2:#121427; --card:rgba(255,255,255,.055); --card2:rgba(255,255,255,.09);
+  --stroke:rgba(255,255,255,.11); --txt:#eef0ff; --mut:#9ca2c9; --ok:#22e3a1; --bad:#ff5577;
+  --g1:linear-gradient(135deg,#7c5cff,#00d4ff); --g2:linear-gradient(135deg,#ff4d8d,#ffb84d);
+  --g3:linear-gradient(135deg,#22e3a1,#00a6ff); --g4:linear-gradient(135deg,#ffd84d,#ff7a45);
+  --g5:linear-gradient(135deg,#b44dff,#ff4d8d); --g6:linear-gradient(135deg,#00e0c6,#7c5cff);
+  --r:22px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+input{font:inherit}
+/* animated background */
+.bgfx{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;animation:float 18s ease-in-out infinite}
+.b1{width:340px;height:340px;background:#5b3cff;top:-80px;left:-90px}
+.b2{width:300px;height:300px;background:#00b7ff;top:30%;right:-120px;animation-delay:-6s}
+.b3{width:280px;height:280px;background:#ff3d8b;bottom:-100px;left:10%;animation-delay:-12s;opacity:.3}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,30px) scale(1.1)}66%{transform:translate(-30px,20px) scale(.95)}}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.06;
+  background-image:radial-gradient(rgba(255,255,255,.7) 1px,transparent 1px);background-size:3px 3px}
+#app{position:relative;z-index:2;max-width:540px;margin:0 auto;min-height:100%;
+  padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 96px)}
+/* top bar */
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.5px}
+.logo .nine{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--g1);font-size:20px;box-shadow:0 6px 24px rgba(124,92,255,.5)}
+.logo small{display:block;font-size:11px;font-weight:600;color:var(--mut);letter-spacing:.3px}
+.pills{display:flex;gap:6px}
+.pill{display:flex;align-items:center;gap:4px;padding:7px 11px;border-radius:999px;background:var(--card);border:1px solid var(--stroke);font-weight:700;font-size:14px;backdrop-filter:blur(10px)}
+/* cards */
+.card{background:var(--card);border:1px solid var(--stroke);border-radius:var(--r);padding:16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hero{position:relative;overflow:hidden;padding:18px}
+.hero h2{margin:0 0 2px;font-size:13px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:1px}
+.hero .lvl{font-size:26px;font-weight:800;letter-spacing:-.5px}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:12px}
+.bar>i{display:block;height:100%;border-radius:99px;background:var(--g1);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.hero .meta{display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:var(--mut)}
+.sec{margin:24px 4px 10px;display:flex;align-items:center;justify-content:space-between}
+.sec h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.3px}
+.sec span{font-size:12px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{position:relative;text-align:left;padding:14px;border-radius:20px;background:var(--card);border:1px solid var(--stroke);min-height:118px;
+  display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s;overflow:hidden}
+.tile:active{transform:scale(.96)}
+.ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.tile b{font-size:15px;line-height:1.15;margin-top:10px;display:block}
+.tile small{color:var(--mut);font-size:11.5px}
+.ring{position:absolute;top:12px;right:12px;width:34px;height:34px}
+.ring text{font-size:10px;font-weight:700;fill:var(--txt)}
+.big{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px;border-radius:var(--r);margin-top:10px;position:relative;overflow:hidden}
+.big .ico{width:54px;height:54px;font-size:28px;background:rgba(255,255,255,.18)}
+.big b{font-size:17px;display:block}
+.big small{opacity:.85;font-size:12.5px}
+.big .arrow{margin-left:auto;font-size:22px;opacity:.9}
+.big::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hscroll{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.game{flex:0 0 150px;scroll-snap-align:start;height:170px;border-radius:22px;padding:14px;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.game .emo{position:absolute;top:10px;right:10px;font-size:46px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
+.game b{font-size:16px}
+.game small{font-size:11.5px;opacity:.9}
+.game:active,.big:active{transform:scale(.97)}
+/* bottom nav */
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 12px);z-index:10;
+  display:flex;gap:4px;padding:6px;border-radius:24px;background:rgba(20,22,42,.72);border:1px solid var(--stroke);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 10px 40px rgba(0,0,0,.5)}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 16px;border-radius:18px;font-size:10.5px;font-weight:600;color:var(--mut)}
+nav button span{font-size:20px}
+nav button.on{background:rgba(255,255,255,.1);color:var(--txt)}
+/* quiz */
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.back{width:40px;height:40px;border-radius:14px;background:var(--card);border:1px solid var(--stroke);font-size:18px;display:grid;place-items:center;flex:none}
+.qhead .bar{flex:1;margin:0}
+.combo{font-weight:800;font-size:14px;min-width:48px;text-align:right}
+.qcard{padding:22px 18px;border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--stroke);animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.qtag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--mut);margin-bottom:12px}
+.qtext{font-size:21px;font-weight:700;line-height:1.35;letter-spacing:-.2px}
+.qtext .hl{background:var(--g1);-webkit-background-clip:text;background-clip:text;color:transparent;border-bottom:3px solid #7c5cff;padding:0 2px}
+.qtext .gap{display:inline-block;min-width:44px;border-bottom:3px dashed #7c5cff;text-align:center;color:#a99bff}
+.qsub{color:var(--mut);font-size:14px;margin-top:8px}
+.opts{display:grid;gap:9px;margin-top:16px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{padding:15px 14px;border-radius:16px;background:var(--card);border:1.5px solid var(--stroke);font-weight:650;font-size:15.5px;text-align:left;transition:all .15s}
+.opt:active{transform:scale(.97)}
+.opt.ok{background:rgba(34,227,161,.18);border-color:var(--ok)}
+.opt.bad{background:rgba(255,85,119,.18);border-color:var(--bad);animation:shake .35s}
+.opt.dim{opacity:.45}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.numrow{display:flex;gap:8px;margin-top:16px}
+.num{flex:1;min-width:0;padding:15px 16px;border-radius:16px;background:rgba(0,0,0,.25);border:1.5px solid var(--stroke);color:var(--txt);font-size:22px;font-weight:700;outline:none}
+.num:focus{border-color:#7c5cff;box-shadow:0 0 0 4px rgba(124,92,255,.25)}
+.num.ok{border-color:var(--ok)} .num.bad{border-color:var(--bad);animation:shake .35s}
+.unit{align-self:center;color:var(--mut);font-weight:700}
+.btn{display:block;width:100%;padding:16px;border-radius:18px;font-weight:800;font-size:16px;text-align:center;background:var(--g1);box-shadow:0 8px 26px rgba(124,92,255,.4);margin-top:14px}
+.btn.ghost{background:var(--card);border:1px solid var(--stroke);box-shadow:none}
+.btn.sm{display:inline-block;width:auto;padding:13px 20px;margin:0}
+.btn:active{transform:scale(.98)}
+.explain{margin-top:14px;padding:14px;border-radius:16px;font-size:14.5px;line-height:1.45;animation:pop .3s}
+.explain.ok{background:rgba(34,227,161,.12);border:1px solid rgba(34,227,161,.35)}
+.explain.bad{background:rgba(255,85,119,.1);border:1px solid rgba(255,85,119,.35)}
+.explain .h{display:block;margin-bottom:3px;font-size:15.5px;font-weight:800}
+/* result */
+.result{text-align:center;padding:26px 18px}
+.score{font-size:64px;font-weight:900;letter-spacing:-2px;background:var(--g1);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.stars{font-size:38px;margin:10px 0;letter-spacing:6px}
+.stars .off{filter:grayscale(1);opacity:.25}
+.xpgain{display:inline-block;margin-top:6px;padding:8px 14px;border-radius:99px;background:rgba(255,216,77,.15);color:#ffd84d;font-weight:800}
+.review{text-align:left;margin-top:16px}
+.rv{padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--stroke);margin-top:8px;font-size:14px}
+.rv .a{font-size:13px;margin-top:4px;color:var(--mut)}
+.rv.okk{border-left:4px solid var(--ok)} .rv.badd{border-left:4px solid var(--bad)}
+/* pexeso */
+.pex{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;perspective:800px}
+.pc{height:96px;position:relative;transform-style:preserve-3d;transition:transform .45s}
+.pc.f{transform:rotateY(180deg)}
+.pc>div{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;padding:8px;text-align:center;font-weight:700;font-size:13px;line-height:1.2}
+.pc .fr{background:var(--g6);font-size:30px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.pc .bk{transform:rotateY(180deg);background:#1b1e38;border:1.5px solid var(--stroke)}
+.pc .bk.au{border-color:#7c5cff} .pc .bk.wk{border-color:#ff4d8d;font-style:italic}
+.pc.m .bk{background:rgba(34,227,161,.15);border-color:var(--ok)}
+/* graph */
+.graph{width:100%;aspect-ratio:1;border-radius:22px;background:rgba(0,0,0,.28);border:1px solid var(--stroke);display:block}
+.graph .gl{stroke:rgba(255,255,255,.07)} .graph .ax{stroke:rgba(255,255,255,.45);stroke-width:1.5}
+.graph text{fill:var(--mut);font-size:9px}
+.graph .ln{stroke:url(#lg);stroke-width:4;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1s forwards ease-out}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* sorter */
+.sortcard{margin:18px auto 6px;padding:30px 16px;border-radius:28px;text-align:center;font-size:30px;font-weight:800;background:linear-gradient(160deg,rgba(124,92,255,.3),rgba(0,212,255,.15));border:1px solid var(--stroke);animation:pop .3s}
+.timer{height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:10px}
+.timer i{display:block;height:100%;background:var(--g2)}
+.hearts{font-size:20px;letter-spacing:2px}
+.bins{display:grid;gap:9px;margin-top:16px}
+.bin{padding:18px 10px;border-radius:18px;font-weight:800;font-size:15px;border:1.5px solid var(--stroke)}
+/* commas */
+.sent{font-size:22px;font-weight:700;line-height:2.2;padding:6px 0}
+.cg{display:inline-flex;align-items:center;justify-content:center;width:22px;height:30px;margin:0 1px;vertical-align:middle;border-radius:8px;background:rgba(255,255,255,.06);color:#7c5cff;font-size:26px;font-weight:900}
+.cg.on{background:rgba(124,92,255,.3);color:#fff}
+.cg.ok{background:rgba(34,227,161,.3);color:#fff}
+.cg.miss{background:rgba(255,85,119,.35);color:#fff}
+.cg.extra{background:rgba(255,85,119,.35);color:#fff;text-decoration:line-through}
+/* blitz */
+.blitzq{font-size:44px;font-weight:900;text-align:center;margin:26px 0 8px;letter-spacing:-1px}
+.blitzbig{font-size:13px;color:var(--mut);text-align:center}
+.clock{font-size:15px;font-weight:800}
+/* profile */
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.bdg{padding:14px 8px;border-radius:18px;text-align:center;background:var(--card);border:1px solid var(--stroke)}
+.bdg .e{font-size:34px}
+.bdg b{display:block;font-size:12px;margin-top:6px}
+.bdg small{display:block;font-size:10.5px;color:var(--mut);margin-top:2px;line-height:1.25}
+.bdg.lock .e{filter:grayscale(1);opacity:.25}
+.bdg.lock b{opacity:.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.st{padding:14px 6px;text-align:center}
+.st b{display:block;font-size:24px;font-weight:900}
+.st small{color:var(--mut);font-size:11px}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translate(-50%,-140%);z-index:50;padding:12px 18px;border-radius:18px;background:rgba(25,27,52,.92);border:1px solid var(--stroke);backdrop-filter:blur(16px);font-weight:700;display:flex;gap:10px;align-items:center;transition:transform .45s cubic-bezier(.2,.9,.3,1.2);box-shadow:0 10px 40px rgba(0,0,0,.5);max-width:92vw}
+.toast.show{transform:translate(-50%,0)}
+.toast .e{font-size:28px}
+#confetti{position:fixed;inset:0;z-index:40;pointer-events:none}
+.subtabs{display:flex;gap:6px;margin-bottom:12px}
+.subtabs button{flex:1;padding:11px;border-radius:14px;background:var(--card);border:1px solid var(--stroke);font-weight:700;font-size:14px}
+.subtabs button.on{background:var(--g1);border-color:transparent}
+.muted{color:var(--mut)}
+.center{text-align:center}
+h1.pg{font-size:28px;font-weight:900;letter-spacing:-.6px;margin:6px 4px 4px}
+p.pgs{margin:0 4px 16px;color:var(--mut);font-size:14px}
+.tri{display:block;margin:14px auto 0;max-width:230px}
+.done-chip{position:absolute;top:12px;right:12px;font-size:11px;font-weight:800;padding:5px 9px;border-radius:99px;background:rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+<div class="bgfx"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="grain"></div>
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"><span class="e"></span><div><div class="t1" style="font-size:12px;color:var(--mut)">Nový odznak!</div><div class="t2"></div></div></div>
+<div id="app"></div>
+<nav id="nav">
+  <button data-go="home" class="on"><span>🏠</span>Domov</button>
+  <button data-go="games"><span>🎮</span>Hry</button>
+  <button data-go="testpick"><span>📝</span>Test 9</button>
+  <button data-go="profile"><span>👤</span>Profil</button>
+</nav>
+<script>
+/* ============ helpers ============ */
+const $=s=>document.querySelector(s);
+const ri=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const M=n=>(n<0?'−'+Math.abs(n):''+n);              // nice minus
+const T=n=>(n<0?' − '+Math.abs(n):' + '+n);          // term with sign
+const fmt=n=>{const r=Math.round(n*100)/100;return M(r).replace('.',',')};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const yestStr=()=>{const d=new Date(Date.now()-864e5);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+
+/* ============ storage ============ */
+const KEY='zv9_state';
+const DEF={xp:0,correct:0,answered:0,best:{},tried:{},badges:{},streak:0,lastDay:'',daily:'',blitzBest:0,pexBest:0,graphBest:0,testBest:{sjl:0,mat:0},sound:true};
+let S;
+try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=Object.assign({},DEF)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* ============ sound & fx ============ */
+let AC=null;
+function tone(freqs,dur=.09,type='sine',vol=.08){
+  if(!S.sound)return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    freqs.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;
+      const t=AC.currentTime+i*dur;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur*1.6);
+      o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur*1.8)})}catch(e){}
+}
+const sOk=()=>{tone([660,880,1320],.07,'triangle');try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}};
+const sBad=()=>{tone([220,165],.12,'sawtooth',.05);try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch(e){}};
+const sWin=()=>tone([523,659,784,1047,1319],.09,'triangle',.09);
+
+function confetti(n=140){
+  const c=$('#confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const cols=['#7c5cff','#00d4ff','#ff4d8d','#ffb84d','#22e3a1','#ffd84d'];
+  const P=Array.from({length:n},()=>({x:innerWidth/2+ri(-60,60),y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,s:ri(5,10),c:pick(cols),r:Math.random()*6,vr:(Math.random()-.5)*.4}));
+  let f=0;(function loop(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+    x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);x.restore()});
+    if(++f<150)requestAnimationFrame(loop);else x.clearRect(0,0,c.width,c.height)})();
+}
+let toastT;
+function toast(e,t,t1='Nový odznak!'){const el=$('#toast');el.querySelector('.e').textContent=e;el.querySelector('.t2').textContent=t;el.querySelector('.t1').textContent=t1;
+  el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2800)}
+
+/* ============ XP / levels / badges ============ */
+const LEVELS=['Nováčik','Učeň','Bystrá hlava','Analytik','Expert','Majster','Génius','Legenda','Profesor','Zvedavý boh'];
+const lvl=()=>Math.floor(S.xp/250)+1;
+const lvlName=()=>LEVELS[Math.min(lvl()-1,LEVELS.length-1)];
+function touchDay(){const t=todayStr();if(S.lastDay===t)return;S.streak=(S.lastDay===yestStr())?S.streak+1:1;S.lastDay=t;
+  if(S.streak>=3)badge('streak3');if(S.streak>=7)badge('streak7');save()}
+function addXP(n){const L=lvl();S.xp+=n;save();if(lvl()>L){setTimeout(()=>{toast('🚀','Level '+lvl()+' – '+lvlName(),'Level up!');sWin()},400)}}
+const BADGES=[
+ ['prvy','🌱','Prvý krok','Prvá správna odpoveď'],
+ ['sto','💯','Stovka','100 správnych odpovedí'],
+ ['tisic','🏛️','Tisícka','1000 správnych odpovedí'],
+ ['perfekt','💎','Perfekcionista','10/10 v module'],
+ ['test90','🎓','Pripravený na T9','Test 9 na 90 % a viac'],
+ ['blitz20','⚡','Blesk','20+ v Blitz 60'],
+ ['graf10','📈','Grafový lovec','10/10 v Graf Hunter'],
+ ['pexeso','🧠','Pamäť ako slon','Pexeso do 16 ťahov'],
+ ['ciarky','🎯','Čiarkový sniper','8/8 v čiarkach'],
+ ['triedic','🗂️','Triedič','Triedička bez chyby'],
+ ['streak3','🔥','Na vlne','3 dni po sebe'],
+ ['streak7','🌋','Nezastaviteľný','7 dní po sebe'],
+ ['vsetky','🧭','Objaviteľ','Vyskúšané všetky moduly'],
+ ['daily','☀️','Ranné vtáča','Splnená denná výzva'],
+ ['lvl5','🚀','Expert','Dosiahnutý level 5'],
+];
+function badge(id){if(S.badges[id])return;S.badges[id]=Date.now();save();const b=BADGES.find(x=>x[0]===id);if(b){setTimeout(()=>{toast(b[1],b[2]);sWin()},700)}}
+function checkGlobalBadges(){if(S.correct>=1)badge('prvy');if(S.correct>=100)badge('sto');if(S.correct>=1000)badge('tisic');if(lvl()>=5)badge('lvl5');
+  if(MODULES.every(m=>S.tried[m.id]))badge('vsetky')}
+
+/* ============ CONTENT: Slovenský jazyk ============ */
+const CLENY=['podmet','prísudok','predmet','príslovkové určenie','prívlastok','prístavok'];
+const VETNE=[
+ ['[Starý] dub stál na kraji lesa.','prívlastok','„Starý“ bližšie určuje podstatné meno dub – aký dub? → prívlastok (zhodný).'],
+ ['Na kraji lesa stál starý [dub].','podmet','Kto/čo stál? → dub. Podmet je v nominatíve.'],
+ ['Mama [upiekla] koláč.','prísudok','Čo robila mama? → upiekla. Prísudok slovesný.'],
+ ['Mama upiekla [koláč].','predmet','Upiekla koho/čo? → koláč. Predmet dopĺňa sloveso.'],
+ ['Ráno sme odišli [do školy].','príslovkové určenie','Kam sme odišli? → do školy. Príslovkové určenie miesta.'],
+ ['[Ráno] sme odišli do školy.','príslovkové určenie','Kedy? → ráno. Príslovkové určenie času.'],
+ ['Peter, [môj brat], hrá futbal.','prístavok','Rozvíja podstatné meno Peter, stojí za ním a oddeľuje sa čiarkami → prístavok.'],
+ ['Kniha [o zvieratách] ma zaujala.','prívlastok','Aká kniha? → o zvieratách. Nezhodný prívlastok.'],
+ ['Sestra [je lekárka].','prísudok','Spona „je“ + podstatné meno = menný prísudok so sponou.'],
+ ['Darovali sme [babke] kvety.','predmet','Darovali komu? → babke. Predmet v datíve.'],
+ ['Bežal [rýchlo] ako vietor.','príslovkové určenie','Ako bežal? → rýchlo. Príslovkové určenie spôsobu.'],
+ ['[Pre chorobu] nešiel na výlet.','príslovkové určenie','Prečo nešiel? → pre chorobu. Príslovkové určenie príčiny.'],
+ ['[Deti] sa hrali na ihrisku.','podmet','Kto sa hral? → deti.'],
+ ['Na stole ležala [Petrova] taška.','prívlastok','Čia taška? → Petrova. Zhodný prívlastok (privlastňovacie prídavné meno).'],
+ ['Navštívili sme Bratislavu, [hlavné mesto Slovenska].','prístavok','Bližšie pomenúva Bratislavu inými slovami → prístavok.'],
+ ['Učiteľ pochválil [žiakov].','predmet','Pochválil koho? → žiakov.'],
+ ['Vlak prišiel [o piatej].','príslovkové určenie','Kedy prišiel? → o piatej. Príslovkové určenie času.'],
+ ['Sneh [padal] celú noc.','prísudok','Čo robil sneh? → padal.'],
+ ['Pomáhal [kamarátovi] s úlohou.','predmet','Pomáhal komu? → kamarátovi.'],
+ ['Čítam knihu [s modrým obalom].','prívlastok','Akú knihu? → s modrým obalom. Nezhodný prívlastok.'],
+ ['[Naša trieda] vyhrala súťaž.','podmet','Kto vyhral? → naša trieda (rozvitý podmet).'],
+ ['Zuzana, [najlepšia speváčka školy], vystúpila prvá.','prístavok','Rozvíja meno Zuzana a je oddelený čiarkami → prístavok.'],
+];
+const PRIRAD=['zlučovacie','odporovacie','stupňovacie','vylučovacie'];
+const PODRAD=['podmetová','prísudková','predmetová','prívlastková','príslovková'];
+const SUVETIA=[
+ ['Prišiel domov a hneď si sadol k úlohám.','zlučovacie','p','Deje idú za sebou a spájajú sa → zlučovací vzťah (spojka a).'],
+ ['Chcel ísť von, ale pršalo.','odporovacie','p','Druhá veta stojí proti prvej → odporovací vzťah (ale).'],
+ ['Nielenže sa učil, ale aj pomáhal sestre.','stupňovacie','p','Druhá veta zosilňuje prvú → stupňovací vzťah (nielenže – ale aj).'],
+ ['Pôjdeme do kina, alebo zostaneme doma?','vylučovacie','p','Platí len jedna z možností → vylučovací vzťah (alebo).'],
+ ['Svietilo slnko a vtáky spievali.','zlučovacie','p','Dva deje vedľa seba → zlučovací vzťah.'],
+ ['Bol unavený, no prácu dokončil.','odporovacie','p','Protiklad → odporovací vzťah (no).'],
+ ['Buď sa začneš učiť, alebo dostaneš päťku.','vylučovacie','p','Buď – alebo → vylučovací vzťah.'],
+ ['Nielen vyhral, ale dokonca prekonal rekord.','stupňovacie','p','Dokonca = zosilnenie → stupňovací vzťah.'],
+ ['Ani nezavolal, ani nenapísal.','zlučovacie','p','Ani – ani spája zápory → zlučovací vzťah.'],
+ ['Kto sa smeje naposledy, ten sa smeje najlepšie.','podmetová','d','Kto sa smeje najlepšie? → kto sa smeje naposledy. Vedľajšia veta nahrádza podmet.'],
+ ['Viem, že prídeš.','predmetová','d','Viem čo? → že prídeš. Nahrádza predmet.'],
+ ['Kniha, ktorú som čítal, bola napínavá.','prívlastková','d','Aká kniha? → ktorú som čítal. Rozvíja podstatné meno.'],
+ ['Keď zazvonilo, žiaci vybehli z triedy.','príslovková','d','Kedy vybehli? → keď zazvonilo. Príslovková veta času.'],
+ ['Zostal doma, pretože bol chorý.','príslovková','d','Prečo zostal? → pretože bol chorý. Príslovková veta príčiny.'],
+ ['Je taký, aký bol jeho otec.','prísudková','d','Vedľajšia veta dopĺňa menný prísudok „je taký“ → prísudková.'],
+ ['Pýtal sa, či prídeme.','predmetová','d','Pýtal sa na čo? → či prídeme.'],
+ ['Dom, v ktorom bývame, je starý.','prívlastková','d','Aký dom? → v ktorom bývame.'],
+ ['Ak sa budeš učiť, uspeješ.','príslovková','d','Za akej podmienky? → ak sa budeš učiť. Príslovková veta podmienky.'],
+ ['Kto nepracuje, nech neje.','podmetová','d','Kto nech neje? → kto nepracuje.'],
+ ['Povedal nám, aby sme boli ticho.','predmetová','d','Povedal čo? → aby sme boli ticho.'],
+];
+const SZ=[
+ ['Zobral knihu ___ stola.','zo','Z + genitív (odkiaľ?). Pred s, z, š, ž píšeme zo.'],
+ ['Išiel som do kina ___ sestrou.','so','S + inštrumentál (s kým?). Pred s, z, š, ž píšeme so.'],
+ ['Prišiel ___ školy.','zo','Odkiaľ? → z + genitív; pred š → zo.'],
+ ['Hral sa ___ psom.','so','S kým? → s + inštrumentál; pred skupinou ps → so.'],
+ ['Kávu pijem ___ mliekom.','s','S čím? → s + inštrumentál.'],
+ ['Vystúpil ___ autobusu.','z','Odkiaľ? → z + genitív.'],
+ ['Rozprával sa ___ Zuzanou.','so','S kým? → s; pred Z → so.'],
+ ['Vrátil sa ___ Žiliny.','zo','Odkiaľ? → z; pred Ž → zo.'],
+ ['Chlieb ___ maslom.','s','S čím? → s + inštrumentál.'],
+ ['Spadol ___ bicykla.','z','Odkiaľ? → z + genitív.'],
+ ['Ide na výlet ___ triedou.','s','S kým? → s + inštrumentál.'],
+ ['Vytiahol ruku ___ vrecka.','z','Odkiaľ? → z + genitív.'],
+ ['Pôjdeš ___ mnou?','so','S kým? → so mnou (ustálené).'],
+ ['To vyšlo ___ mňa samo.','zo','Odkiaľ? → zo mňa (ustálené).'],
+ ['Zišiel ___ kopca.','z','Odkiaľ? → z kopca (z + genitív).'],
+ ['Kamarátim sa ___ Šimonom.','so','S kým? → s; pred Š → so.'],
+];
+const DRUHY=['podstatné meno','prídavné meno','zámeno','číslovka','sloveso','príslovka','predložka','spojka','častica','citoslovce'];
+const SLDRUH=[
+ ['Prišiel [včera].','príslovka','Kedy? → včera. Neohybné slovo vyjadrujúce okolnosť → príslovka.'],
+ ['[Haló], je tam niekto?','citoslovce','Vyjadruje zvolanie, oslovenie → citoslovce.'],
+ ['Kniha leží [na] stole.','predložka','Stojí pred podstatným menom a určuje jeho pád → predložka.'],
+ ['[Nech] sa páči.','častica','Uvádza vetu a vyjadruje postoj (želanie) → častica.'],
+ ['Učím sa, [lebo] zajtra píšeme test.','spojka','Spája vety v súvetí → spojka.'],
+ ['Mám [tri] sestry.','číslovka','Vyjadruje počet → základná číslovka.'],
+ ['[Oni] prišli neskoro.','zámeno','Zastupuje podstatné meno → osobné zámeno.'],
+ ['[Rýchly] vlak meškal.','prídavné meno','Aký vlak? → rýchly.'],
+ ['Deti [bežia] na ihrisko.','sloveso','Vyjadruje dej → sloveso.'],
+ ['[Radosť] nás neopúšťala.','podstatné meno','Pomenúva pocit (abstraktné podstatné meno).'],
+ ['Bol to môj [prvý] gól.','číslovka','Vyjadruje poradie → radová číslovka.'],
+ ['[Vraj] príde aj ona.','častica','Vyjadruje postoj hovoriaceho (neistotu) → častica.'],
+ ['[Ach], to je krása!','citoslovce','Vyjadruje citový stav → citoslovce.'],
+ ['Pôjdem [s] tebou.','predložka','Pred zámenom v inštrumentáli → predložka.'],
+ ['[Ktorý] film chceš vidieť?','zámeno','Opytovacie zámeno.'],
+ ['Spieval [krásne].','príslovka','Ako spieval? → krásne. Príslovka spôsobu.'],
+ ['Kúpil som si [druhý] lístok.','číslovka','Poradie → radová číslovka.'],
+ ['Prišla, [ale] neostala.','spojka','Spája vety → spojka.'],
+];
+const DIELA=[
+ ['Samo Chalupka','Mor ho!'],['Andrej Sládkovič','Marína'],['Ján Botto','Smrť Jánošíkova'],
+ ['Pavol Országh Hviezdoslav','Hájnikova žena'],['Pavol Országh Hviezdoslav','Krvavé sonety'],
+ ['Martin Kukučín','Dom v stráni'],['Martin Kukučín','Rysavá jalovica'],['Božena Slančíková-Timrava','Ťapákovci'],
+ ['Jozef Gregor Tajovský','Maco Mlieč'],['Ivan Krasko','Nox et solitudo'],['Jozef Cíger Hronský','Jozef Mak'],
+ ['Margita Figuli','Tri gaštanové kone'],['Milo Urban','Živý bič'],['Rudolf Jašík','Námestie svätej Alžbety'],
+ ['Dobroslav Chrobák','Drak sa vracia'],['Janko Kráľ','Zakliata panna vo Váhu a divný Janko'],
+ ['William Shakespeare','Rómeo a Júlia'],['Molière','Lakomec'],['Antoine de Saint-Exupéry','Malý princ'],
+ ['Erich Maria Remarque','Na západe nič nové'],['George Orwell','Zvieracia farma'],['Nikolaj Vasilievič Gogoľ','Revízor'],
+];
+const ZANRE=[
+ ['Lyricko-epický žáner s pochmúrnym dejom a tragickým koncom, často s nadprirodzenými prvkami.','balada'],
+ ['Báseň zo 14 veršov – dve štvorveršia a dve trojveršia.','sonet'],
+ ['Rozsiahle epické dielo s viacerými dejovými líniami a množstvom postáv.','román'],
+ ['Kratšie epické dielo s jednou dejovou líniou a nečakaným zvratom (pointou).','novela'],
+ ['Dramatický žáner s vážnym konfliktom, ktorý končí pádom alebo smrťou hrdinu.','tragédia'],
+ ['Dramatický žáner, ktorý zosmiešňuje ľudské nedostatky a končí šťastne.','komédia'],
+ ['Krátke epické prozaické dielo s jednoduchým dejom a malým počtom postáv.','poviedka'],
+ ['Krátka satirická báseň s vtipnou pointou na konci.','epigram'],
+ ['Lyrický žáner, ktorý vznešene oslavuje osobu, udalosť alebo vlasť.','óda'],
+ ['Smútočná lyrická báseň, žalospev.','elégia'],
+ ['Krátky príbeh so zvieracími postavami a ponaučením.','bájka'],
+ ['Epika o budúcnosti, vede, technike a vesmíre.','sci-fi'],
+ ['Rozsiahle veršované epické dielo o hrdinských činoch.','epos'],
+];
+const ZANRE_ALL=ZANRE.map(z=>z[1]);
+const TROPY=[
+ ['zlaté slnko, šíre pole','epiteton (básnický prívlastok)','Ozdobný prívlastok, ktorý zdôrazňuje vlastnosť.'],
+ ['biely ako sneh','prirovnanie','Porovnáva dve veci pomocou slov ako, sťa, akoby.'],
+ ['Vietor spieva pieseň.','personifikácia (zosobnenie)','Neživej veci pripisuje ľudskú činnosť.'],
+ ['Čítam Hviezdoslava.','metonymia','Prenesenie na základe vecnej súvislosti (autor → jeho dielo).'],
+ ['more ľudí','metafora','Prenesenie na základe vonkajšej podobnosti (veľa ľudí ako more).'],
+ ['Už som ti to povedal stokrát!','hyperbola (zveličenie)','Úmyselné zveličenie.'],
+ ['Kto by nemiloval svoju vlasť?','rečnícka otázka','Otázka, na ktorú sa nečaká odpoveď.'],
+ ['slniečko, mamička, domček','zdrobnenina','Vyjadruje citový, láskavý vzťah.'],
+ ['„Ty si ale šikovný!“ (keď niekto rozbil vázu)','irónia','Výrok myslený opačne, ako znie.'],
+ ['Bum! Prásk! Cink!','zvukomaľba','Napodobňuje zvuky pomocou hlások.'],
+ ['Krásny je kraj môj rodný.','inverzia','Obrátený (neobvyklý) slovosled.'],
+ ['Tichá noc, tichý les, tichý kraj…','anafora','Opakovanie rovnakého slova na začiatku veršov alebo slovných spojení.'],
+];
+const TROPY_ALL=TROPY.map(t=>t[1]);
+const SLOH=[
+ ['Autor premýšľa o probléme, kladie otázky a vyjadruje vlastné názory a postoje.','úvaha'],
+ ['Vysvetľuje jav, jeho príčiny a súvislosti, používa odborné termíny.','výklad'],
+ ['Stručný prehľad o živote, vzdelaní a praxi, často v tabuľke, prikladá sa k žiadosti o prácu.','štruktúrovaný životopis'],
+ ['Úradný list, v ktorom oficiálne niečo žiadame od inštitúcie.','žiadosť'],
+ ['Zachytáva vonkajšie aj vnútorné vlastnosti osoby.','charakteristika'],
+ ['Má dej, zápletku, vyvrcholenie a rozuzlenie, často s priamou rečou.','rozprávanie'],
+ ['Ústny útvar, v ktorom viacerí účastníci vymieňajú argumenty k téme.','diskusia'],
+ ['Krátko informuje o udalosti, ktorá sa už stala (kto, čo, kde, kedy).','správa'],
+ ['Krátko informuje o udalosti, ktorá sa ešte len uskutoční.','oznámenie'],
+ ['Verejný ústny prejav pri slávnostnej príležitosti.','slávnostný prejav'],
+ ['Postupne zachytáva vlastnosti predmetu alebo postup činnosti.','opis'],
+];
+const SLOH_ALL=SLOH.map(s=>s[1]);
+
+/* ============ question builders ============ */
+const hl=s=>esc(s).replace(/\[(.+?)\]/,'<span class="hl">$1</span>');
+function mc(q,ans,all,n=4,extra={}){
+  let o=all.filter(x=>x!==ans);o=shuffle(o).slice(0,n-1);o.push(ans);
+  return Object.assign({type:'mc',q,ans,opts:shuffle(o)},extra)}
+function bank(arr,k=10){return shuffle(arr).slice(0,k)}
+
+const G={
+ vetne:()=>bank(VETNE).map(([s,a,e])=>({type:'mc',tag:'Vetný člen',q:hl(s),sub:'Aký vetný člen je zvýraznený?',ans:a,opts:CLENY.slice(),explain:e,two:true})),
+ suvetia:()=>bank(SUVETIA).map(([s,a,t,e])=>t==='p'
+   ?{type:'mc',tag:'Priraďovacie súvetie',q:esc(s),sub:'Aký je vzťah medzi vetami?',ans:a,opts:PRIRAD.slice(),explain:e,two:true}
+   :{type:'mc',tag:'Podraďovacie súvetie',q:esc(s),sub:'Aká je vedľajšia veta?',ans:a,opts:PODRAD.slice(),explain:e,two:true}),
+ sz:()=>bank(SZ).map(([s,a,e])=>({type:'mc',tag:'Pravopis',q:esc(s).replace('___','<span class="gap">?</span>'),sub:'Doplň správnu predložku.',ans:a,opts:['s','so','z','zo'],explain:e,two:true})),
+ druhy:()=>bank(SLDRUH).map(([s,a,e])=>mc(hl(s),a,DRUHY,4,{tag:'Slovný druh',sub:'Aký slovný druh je zvýraznené slovo?',explain:e,two:true})),
+ lit:()=>bank(DIELA).map(([a,d])=>{
+   const others=[...new Set(DIELA.map(x=>x[0]).filter(x=>x!==a))];
+   return Object.assign(mc('Kto napísal dielo <span class="hl">'+esc(d)+'</span>?',a,others),{opts:shuffle([a,...shuffle(others).slice(0,3)]),tag:'Literatúra',explain:a+' – '+d+'.'})}),
+ zanre:()=>bank(ZANRE).map(([d,a])=>mc(esc(d),a,ZANRE_ALL,4,{tag:'Literárny žáner',sub:'Ktorý žáner je opísaný?',explain:'Správne je: '+a+'.',two:true})),
+ tropy:()=>bank(TROPY).map(([ex,a,e])=>mc('<span class="hl">'+esc(ex)+'</span>',a,TROPY_ALL,4,{tag:'Umelecký prostriedok',sub:'Aký umelecký prostriedok to je?',explain:e})),
+ sloh:()=>bank(SLOH).map(([d,a])=>mc(esc(d),a,SLOH_ALL,4,{tag:'Sloh',sub:'O ktorý slohový útvar ide?',explain:'Správne je: '+a+'.',two:true})),
+};
+
+/* ============ CONTENT: Matematika (generators) ============ */
+const num=(q,ans,explain,extra={})=>Object.assign({type:'num',q,ans,explain},extra);
+const MG={
+ rovnice(){const t=ri(0,4);let x;
+  if(t===0){x=ri(-9,9)||3;const a=ri(2,7),b=ri(-12,12)||5,c=a*x+b;
+    return num(`${a}x${T(b)} = ${M(c)}`,x,`${a}x = ${M(c)}${T(-b)} = ${M(a*x)} → x = ${M(a*x)} : ${a} = <b>${M(x)}</b>`,{tag:'Lineárna rovnica',sub:'Vyrieš rovnicu. x = ?'})}
+  if(t===1){x=ri(-6,8);const a=ri(2,5),b=ri(-5,5)||2,c=a*(x+b);
+    return num(`${a}(x${T(b)}) = ${M(c)}`,x,`Vydelíme ${a}: x${T(b)} = ${M(x+b)} → x = <b>${M(x)}</b>`,{tag:'Lineárna rovnica',sub:'Vyrieš rovnicu. x = ?'})}
+  if(t===2){x=ri(-6,6);const a=ri(3,9);let c=ri(1,8);if(c===a)c=a-1;const b=ri(-10,10),d=a*x+b-c*x;
+    return num(`${a}x${T(b)} = ${c===1?'':c}x${T(d)}`,x,`${a}x − ${c}x = ${M(d)}${T(-b)} → ${a-c}x = ${M(d-b)} → x = <b>${M(x)}</b>`,{tag:'Lineárna rovnica',sub:'Vyrieš rovnicu. x = ?'})}
+  if(t===3){const a=ri(2,5);x=a*ri(-5,6);const b=ri(-8,8)||4,c=x/a+b;
+    return num(`x/${a}${T(b)} = ${M(c)}`,x,`x/${a} = ${M(c-b)} → x = ${M(c-b)} · ${a} = <b>${M(x)}</b>`,{tag:'Rovnica so zlomkom',sub:'Vyrieš rovnicu. x = ?'})}
+  x=ri(1,9);const y=ri(1,9);
+  return num(`x + y = ${x+y}<br>x − y = ${M(x-y)}`,x,`Sčítame rovnice: 2x = ${2*x} → x = <b>${x}</b> (a y = ${y})`,{tag:'Sústava rovníc',sub:'Koľko je x?'})},
+ percenta(){const t=ri(0,5);
+  if(t===0){const p=pick([5,10,15,20,25,30,40,50,75]),N=20*ri(2,40);return num(`Koľko je ${p} % z čísla ${N}?`,p*N/100,`${N} · ${p}/100 = <b>${fmt(p*N/100)}</b>`,{tag:'Percentá'})}
+  if(t===1){const P=10*ri(3,30),p=pick([10,20,25,30,50]),r=P*(100-p)/100;return num(`Mikina stála ${P} €. Zľavnili ju o ${p} %. Koľko stojí teraz?`,r,`${P} · ${(100-p)/100} = <b>${fmt(r)} €</b> (platíš ${100-p} % pôvodnej ceny)`,{tag:'Zľava',unit:'€'})}
+  if(t===2){let N,p,m;do{N=pick([20,25,40,50,80,200,400]);p=pick([10,20,25,40,50,60,75,80]);m=N*p/100}while(!Number.isInteger(m));
+    return num(`Koľko percent je ${m} z ${N}?`,p,`${m} : ${N} · 100 = <b>${p} %</b>`,{tag:'Percentá',unit:'%'})}
+  if(t===3){const V=100*ri(5,50),u=pick([1,2,3,4,5]);return num(`Na účet si vložíš ${V} € s ročným úrokom ${u} %. Koľko eur úroku dostaneš za 1 rok?`,V*u/100,`${V} · ${u}/100 = <b>${fmt(V*u/100)} €</b>`,{tag:'Úrok',unit:'€'})}
+  if(t===4){const P=10*ri(2,20),p=pick([10,20,25,50]),r=P*(100+p)/100;return num(`Lístok na koncert stál ${P} €. Zdražel o ${p} %. Koľko stojí teraz?`,r,`${P} · ${(100+p)/100} = <b>${fmt(r)} €</b>`,{tag:'Zdraženie',unit:'€'})}
+  const p=pick([10,20,25,50]),N=ri(2,30)*(100/p)*2,v=N*p/100;
+  return num(`${p} % z neznámeho čísla je ${v}. Aké je to číslo?`,N,`1 % = ${fmt(v/p)} → 100 % = <b>${N}</b>`,{tag:'Základ'})},
+ pytagoras(){const base=pick([[3,4,5],[5,12,13],[8,15,17],[6,8,10],[7,24,25]]),k=base[2]>=13?1:ri(1,3);const [a,b,c]=base.map(v=>v*k);const t=ri(0,2);
+  if(t===0)return num(`Pravouhlý trojuholník má odvesny a = ${a} cm, b = ${b} cm. Aká dlhá je prepona c?`,c,`c² = ${a}² + ${b}² = ${a*a} + ${b*b} = ${c*c} → c = <b>${c} cm</b>`,{tag:'Pytagorova veta',unit:'cm',svg:triSvg(a,b,'?')})
+  if(t===1)return num(`Prepona c = ${c} cm, odvesna a = ${a} cm. Aká dlhá je odvesna b?`,b,`b² = ${c}² − ${a}² = ${c*c} − ${a*a} = ${b*b} → b = <b>${b} cm</b>`,{tag:'Pytagorova veta',unit:'cm',svg:triSvg(a,'?',c)})
+  return num(`Rebrík dlhý ${c} dm je opretý o stenu. Jeho spodok je ${a} dm od steny. Do akej výšky siaha?`,b,`h² = ${c}² − ${a}² = ${b*b} → h = <b>${b} dm</b>`,{tag:'Slovná úloha',unit:'dm'})},
+ mocniny(){const t=ri(0,5);
+  if(t===0){const n=ri(11,20);return num(`${n}² = ?`,n*n,`${n} · ${n} = <b>${n*n}</b>`,{tag:'Druhá mocnina'})}
+  if(t===1){const n=ri(4,20);return num(`√${n*n} = ?`,n,`${n} · ${n} = ${n*n}, preto √${n*n} = <b>${n}</b>`,{tag:'Odmocnina'})}
+  if(t===2){const a=ri(2,6),b=ri(2,6);return num(`2<sup>${a}</sup> · 2<sup>${b}</sup> = 2<sup>?</sup>`,a+b,`Pri násobení mocnín s rovnakým základom exponenty sčítame: ${a} + ${b} = <b>${a+b}</b>`,{tag:'Mocniny'})}
+  if(t===3){const n=ri(2,9);return Math.random()<.5?num(`−${n}² = ?`,-n*n,`Mocnina sa vzťahuje len na ${n}: −(${n}·${n}) = <b>${M(-n*n)}</b>`,{tag:'Pozor, chyták!'}):num(`(−${n})² = ?`,n*n,`(−${n})·(−${n}) = <b>${n*n}</b> – mínus krát mínus je plus`,{tag:'Pozor, chyták!'})}
+  if(t===4){const a=ri(11,99)/10,k=ri(2,5);const r=Math.round(a*10**k);return num(`${String(a).replace('.',',')} · 10<sup>${k}</sup> = ?`,r,`Desatinnú čiarku posunieme o ${k} miest doprava: <b>${r}</b>`,{tag:'Zápis čísla'})}
+  const a=ri(6,12),b=ri(2,5);return num(`3<sup>${a}</sup> : 3<sup>${b}</sup> = 3<sup>?</sup>`,a-b,`Pri delení exponenty odčítame: ${a} − ${b} = <b>${a-b}</b>`,{tag:'Mocniny'})},
+ telesa(){const t=ri(0,5);
+  if(t===0){const r=ri(2,6),v=ri(2,10);return num(`Valec: r = ${r} cm, v = ${v} cm. Objem V = ? · π cm³`,r*r*v,`V = π·r²·v = π · ${r*r} · ${v} = <b>${r*r*v}π cm³</b>`,{tag:'Valec',unit:'π cm³'})}
+  if(t===1){const r=ri(2,6),v=3*ri(1,4);return num(`Kužeľ: r = ${r} cm, v = ${v} cm. Objem V = ? · π cm³`,r*r*v/3,`V = ⅓·π·r²·v = ⅓ · ${r*r} · ${v} · π = <b>${r*r*v/3}π cm³</b>`,{tag:'Kužeľ',unit:'π cm³'})}
+  if(t===2){const r=pick([3,6]);return num(`Guľa: r = ${r} cm. Objem V = ? · π cm³`,4*r**3/3,`V = ⁴⁄₃·π·r³ = ⁴⁄₃ · ${r**3} · π = <b>${4*r**3/3}π cm³</b>`,{tag:'Guľa',unit:'π cm³'})}
+  if(t===3){const r=ri(1,10);return num(`Guľa: r = ${r} cm. Povrch S = ? · π cm²`,4*r*r,`S = 4·π·r² = 4 · ${r*r} · π = <b>${4*r*r}π cm²</b>`,{tag:'Guľa',unit:'π cm²'})}
+  if(t===4){const a=ri(2,10),v=3*ri(1,5);return num(`Pravidelný štvorboký ihlan: hrana podstavy a = ${a} cm, výška v = ${v} cm. Objem?`,a*a*v/3,`V = ⅓·a²·v = ⅓ · ${a*a} · ${v} = <b>${a*a*v/3} cm³</b>`,{tag:'Ihlan',unit:'cm³'})}
+  const F=[['valca','π·r²·v'],['kužeľa','⅓·π·r²·v'],['gule','⁴⁄₃·π·r³'],['ihlana','⅓·S<sub>p</sub>·v']];const [n,f]=pick(F);
+  return {type:'mc',tag:'Vzorce',q:`Ktorý vzorec platí pre objem ${n}?`,ans:f,opts:shuffle(F.map(x=>x[1])),explain:`Objem ${n}: V = ${f}`,two:true}},
+ funkcie(){const t=ri(0,5);const k=pick([-3,-2,-1,1,2,3]),q=ri(-5,5);const eq=`y = ${fx(k,q)}`;
+  if(t===0){const x=ri(-4,5);return num(`f: ${eq}<br>f(${M(x)}) = ?`,k*x+q,`Dosadíme: ${M(k)}·(${M(x)})${T(q)} = <b>${M(k*x+q)}</b>`,{tag:'Lineárna funkcia'})}
+  if(t===1)return num(`V ktorom bode pretína graf funkcie ${eq} os y? (y = ?)`,q,`Pre x = 0 je y = <b>${M(q)}</b> (absolútny člen).`,{tag:'Lineárna funkcia'})
+  if(t===2){const x0=ri(-4,4),kk=pick([1,2,3,-1,-2]),qq=-kk*x0;return num(`Kde pretína graf funkcie y = ${fx(kk,qq)} os x? (x = ?)`,x0,`0 = ${fx(kk,qq)} → x = <b>${M(x0)}</b>`,{tag:'Lineárna funkcia'})}
+  if(t===3)return {type:'mc',tag:'Lineárna funkcia',q:`Funkcia ${eq} je…`,ans:k>0?'rastúca':'klesajúca',opts:['rastúca','klesajúca','konštantná'],explain:`Smernica k = ${M(k)} je ${k>0?'kladná → rastúca':'záporná → klesajúca'}.`}
+  if(t===4){const p=5*ri(3,15),n1=ri(2,5),n2=ri(6,12);return num(`${n1} rožky stoja ${fmt(n1*p/100)} €. Koľko stojí ${n2} rožkov?`,n2*p/100,`1 rožok = ${fmt(p/100)} € → ${n2} · ${fmt(p/100)} = <b>${fmt(n2*p/100)} €</b> (priama úmernosť)`,{tag:'Priama úmernosť',unit:'€'})}
+  let w1,d1,w2;do{w1=ri(2,8);d1=ri(2,12);w2=ri(2,12)}while(w2===w1||(w1*d1)%w2);
+  return num(`${w1} robotníci urobia prácu za ${d1} dní. Za koľko dní ju urobí ${w2} robotníkov?`,w1*d1/w2,`${w1} · ${d1} = ${w1*d1} „robotníkodní“ → ${w1*d1} : ${w2} = <b>${w1*d1/w2} dní</b> (nepriama úmernosť)`,{tag:'Nepriama úmernosť',unit:'dní'})},
+ kombinatorika(){const t=ri(0,4);
+  if(t===0){const n=ri(3,5);const f=[1,1,2,6,24,120][n];return num(`Koľkými spôsobmi sa môže postaviť ${n} kamarátov do radu na fotku?`,f,`${Array.from({length:n},(_,i)=>n-i).join(' · ')} = <b>${f}</b>`,{tag:'Kombinatorika'})}
+  if(t===1){const a=ri(3,7),b=ri(2,5);return num(`Máš ${a} tričiek a ${b} nohavíc. Koľko rôznych outfitov vieš poskladať?`,a*b,`${a} · ${b} = <b>${a*b}</b> (pravidlo súčinu)`,{tag:'Kombinatorika'})}
+  if(t===2){const n=ri(4,6);return num(`Koľko dvojciferných čísel s rôznymi ciframi vytvoríš z cifier 1 až ${n}?`,n*(n-1),`Desiatky: ${n} možností, jednotky: ${n-1} → ${n}·${n-1} = <b>${n*(n-1)}</b>`,{tag:'Kombinatorika'})}
+  if(t===3){const n=ri(4,10);return num(`Na stretnutí si ${n} ľudí podal ruku každý s každým. Koľko bolo podaní rúk?`,n*(n-1)/2,`${n}·${n-1} : 2 = <b>${n*(n-1)/2}</b> (každé podanie by sme inak rátali dvakrát)`,{tag:'Kombinatorika'})}
+  const n=ri(5,6);return num(`Koľko trojciferných čísel s rôznymi ciframi vytvoríš z cifier 1 až ${n}?`,n*(n-1)*(n-2),`${n}·${n-1}·${n-2} = <b>${n*(n-1)*(n-2)}</b>`,{tag:'Kombinatorika'})},
+ statistika(){const t=ri(0,4);
+  if(t===0){const m=ri(4,9),d1=ri(1,3),d2=ri(1,3);const v=shuffle([m+d1,m+d2,m-d1,m-d2,m]);return num(`Body z testov: ${v.join(', ')}. Aký je aritmetický priemer?`,m,`(${v.join(' + ')}) : 5 = ${5*m} : 5 = <b>${m}</b>`,{tag:'Štatistika'})}
+  if(t===1){const v=Array.from({length:7},()=>ri(1,20));const s=v.slice().sort((a,b)=>a-b);return num(`Aký je medián čísel: ${v.join(', ')}?`,s[3],`Usporiadame: ${s.join(', ')} → stredná hodnota je <b>${s[3]}</b>`,{tag:'Štatistika'})}
+  if(t===2){const mo=ri(1,5);let v=[mo,mo,mo];const o=shuffle([1,2,3,4,5].filter(x=>x!==mo));v.push(o[0],o[0],o[1],o[2]);v=shuffle(v);return num(`Známky v triede: ${v.join(', ')}. Aký je modus?`,mo,`Najčastejšia hodnota je <b>${mo}</b>`,{tag:'Štatistika'})}
+  if(t===3){const tot=pick([4,5,10,20]);const r=ri(1,tot-1);return num(`Vo vrecku je ${r} červených a ${tot-r} modrých guličiek. Aká je pravdepodobnosť (v %), že vytiahneš červenú?`,r/tot*100,`${r} : ${tot} = ${fmt(r/tot)} = <b>${fmt(r/tot*100)} %</b>`,{tag:'Pravdepodobnosť',unit:'%'})}
+  const E=[['padne šestka','1/6'],['padne párne číslo','1/2'],['padne číslo väčšie ako 4','1/3'],['padne číslo menšie ako 5','2/3'],['padne prvočíslo','1/2']];const [e,a]=pick(E);
+  return {type:'mc',tag:'Pravdepodobnosť',q:`Hádžeš hracou kockou. Aká je pravdepodobnosť, že ${e}?`,ans:a,opts:['1/6','1/3','1/2','2/3'],explain:`Priaznivé výsledky : všetky (6) = <b>${a}</b>`,two:true}},
+ podobnost(){const t=ri(0,3);
+  if(t===0){const k=pick([2,3,4]),s=ri(2,9);return num(`Trojuholníky sú podobné s koeficientom k = ${k}. Strana menšieho má ${s} cm. Aká dlhá je zodpovedajúca strana väčšieho?`,s*k,`${s} · ${k} = <b>${s*k} cm</b>`,{tag:'Podobnosť',unit:'cm'})}
+  if(t===1){const s1=ri(1,4),m=ri(3,8),s2=s1*m;return num(`Palica vysoká 2 m vrhá tieň ${s1} m. Strom vrhá v rovnakom čase tieň ${s2} m. Aký vysoký je strom?`,2*m,`Pomer výška : tieň je rovnaký → 2 : ${s1} = x : ${s2} → x = <b>${2*m} m</b>`,{tag:'Podobnosť',unit:'m'})}
+  if(t===2){const sc=pick([10000,25000,50000,100000]),cm=ri(2,9);const km=cm*sc/100000;return num(`Mapa má mierku 1 : ${sc.toLocaleString('sk')}. Na mape je vzdialenosť ${cm} cm. Koľko km je to v skutočnosti?`,km,`${cm} cm · ${sc} = ${cm*sc} cm = <b>${fmt(km)} km</b>`,{tag:'Mierka mapy',unit:'km'})}
+  const k=ri(2,5);return num(`Všetky strany trojuholníka zväčšíme ${k}-krát. Koľkokrát sa zväčší jeho obsah?`,k*k,`Obsah sa mení s druhou mocninou koeficientu: ${k}² = <b>${k*k}</b>`,{tag:'Podobnosť'})},
+};
+function fx(k,q){let s=k===1?'x':k===-1?'−x':M(k)+'x';if(q)s+=T(q);return s}
+function triSvg(a,b,c){return `<svg class="tri" viewBox="0 0 240 150"><defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#00d4ff"/></linearGradient></defs>
+ <polygon points="75,125 215,125 75,25" fill="rgba(124,92,255,.15)" stroke="url(#tg)" stroke-width="3" stroke-linejoin="round"/>
+ <rect x="75" y="111" width="14" height="14" fill="none" stroke="#9ca2c9" stroke-width="1.5"/>
+ <text x="145" y="143" fill="#eef0ff" font-size="14" font-weight="700" text-anchor="middle">a = ${a}</text>
+ <text x="67" y="80" fill="#eef0ff" font-size="14" font-weight="700" text-anchor="end">b = ${b}</text>
+ <text x="152" y="68" fill="#ffb84d" font-size="14" font-weight="700">c = ${c}</text></svg>`}
+const genN=(f,n=10)=>()=>Array.from({length:n},f);
+
+/* ============ modules ============ */
+const MODULES=[
+ {id:'vetne',s:'sjl',t:'Vetné členy',d:'podmet, predmet, prístavok…',i:'🧩',g:'--g1',gen:G.vetne},
+ {id:'suvetia',s:'sjl',t:'Súvetia',d:'priraďovacie a podraďovacie',i:'🔗',g:'--g5',gen:G.suvetia},
+ {id:'druhy',s:'sjl',t:'Slovné druhy',d:'10 slovných druhov',i:'🔤',g:'--g3',gen:G.druhy},
+ {id:'sz',s:'sjl',t:'S, so, z, zo',d:'pravopis predložiek',i:'✍️',g:'--g4',gen:G.sz},
+ {id:'lit',s:'sjl',t:'Autori a dielá',d:'slovenská aj svetová',i:'📚',g:'--g2',gen:G.lit},
+ {id:'zanre',s:'sjl',t:'Literárne žánre',d:'balada, sonet, novela…',i:'🎭',g:'--g6',gen:G.zanre},
+ {id:'tropy',s:'sjl',t:'Umelecké prostriedky',d:'metafora, epiteton…',i:'🎨',g:'--g5',gen:G.tropy},
+ {id:'sloh',s:'sjl',t:'Sloh',d:'úvaha, výklad, žiadosť…',i:'📝',g:'--g3',gen:G.sloh},
+ {id:'rovnice',s:'mat',t:'Rovnice',d:'lineárne + sústavy',i:'⚖️',g:'--g1',gen:genN(MG.rovnice)},
+ {id:'percenta',s:'mat',t:'Percentá a úroky',d:'zľavy, zdraženia, úrok',i:'💸',g:'--g4',gen:genN(MG.percenta)},
+ {id:'pytagoras',s:'mat',t:'Pytagorova veta',d:'trojuholníky a rebríky',i:'📐',g:'--g3',gen:genN(MG.pytagoras)},
+ {id:'mocniny',s:'mat',t:'Mocniny a odmocniny',d:'aj chytáky so znamienkom',i:'🧮',g:'--g5',gen:genN(MG.mocniny)},
+ {id:'telesa',s:'mat',t:'Telesá',d:'valec, kužeľ, ihlan, guľa',i:'🧊',g:'--g6',gen:genN(MG.telesa)},
+ {id:'funkcie',s:'mat',t:'Funkcie',d:'lineárna, úmernosti',i:'📈',g:'--g1',gen:genN(MG.funkcie)},
+ {id:'kombinatorika',s:'mat',t:'Kombinatorika',d:'koľkými spôsobmi?',i:'🎲',g:'--g2',gen:genN(MG.kombinatorika)},
+ {id:'statistika',s:'mat',t:'Štatistika',d:'priemer, medián, šanca',i:'📊',g:'--g4',gen:genN(MG.statistika)},
+ {id:'podobnost',s:'mat',t:'Podobnosť',d:'tieň, mierka, koeficient',i:'🔺',g:'--g3',gen:genN(MG.podobnost)},
+];
+const modById=id=>MODULES.find(m=>m.id===id);
+
+/* ============ router ============ */
+let timers=[];
+function clearTimers(){timers.forEach(t=>{clearInterval(t);clearTimeout(t)});timers=[]}
+function go(view,arg){clearTimers();window.scrollTo(0,0);
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===view));
+  $('#nav').style.display=['home','games','testpick','profile'].includes(view)?'flex':'none';
+  ({home,games,testpick,profile,quiz:startModule,graph:graphGame,pexeso:pexesoGame,sorter:sorterGame,commas:commaGame,blitz:blitzGame,test:startTest,daily:startDaily})[view](arg)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.go));
+const app=$('#app');
+const topbar=()=>`<div class="top"><div class="logo"><div class="nine">9</div><div>Zvedavko<small>9. ROČNÍK · TESTOVANIE 9</small></div></div>
+ <div class="pills"><div class="pill">🔥 ${S.streak}</div><div class="pill">⚡ ${S.xp}</div></div></div>`;
+function ring(p,g){const c=2*Math.PI*14;return `<svg class="ring" viewBox="0 0 34 34"><circle cx="17" cy="17" r="14" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3.5"/>
+ <circle cx="17" cy="17" r="14" fill="none" stroke="${p>=90?'#22e3a1':p>=50?'#00d4ff':'#ff7a45'}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 17 17)"/>
+ <text x="17" y="20.5" text-anchor="middle">${p}</text></svg>`}
+const tile=m=>`<button class="tile" onclick="go('quiz','${m.id}')">${S.best[m.id]!=null?ring(S.best[m.id]):''}
+ <div class="ico" style="background:var(${m.g})">${m.i}</div><div><b>${m.t}</b><small>${m.d}</small></div></button>`;
+const GAMES=[
+ ['blitz','⚡','Blitz 60','60 sekúnd, rýchle počty','--g4'],
+ ['graph','📈','Graf Hunter','uhádni rovnicu priamky','--g1'],
+ ['pexeso','🧠','Pexeso','autor ↔ dielo','--g5'],
+ ['sorter','🗂️','Triedička','rýchle triedenie slov','--g3'],
+ ['commas','🎯','Čiarkový sniper','dopĺňaj čiarky v súvetí','--g2'],
+];
+const gameCard=g=>`<button class="game" style="background:var(${g[4]})" onclick="go('${g[0]}')"><span class="emo">${g[1]}</span><b>${g[2]}</b><small>${g[3]}</small></button>`;
+
+function home(){
+  const L=lvl(),into=S.xp%250;const dailyDone=S.daily===todayStr();
+  app.innerHTML=topbar()+`
+  <div class="card hero"><h2>Tvoj level</h2><div class="lvl">Lv ${L} · ${lvlName()}</div>
+   <div class="bar"><i style="width:${into/250*100}%"></i></div><div class="meta"><span>${into} / 250 XP</span><span>${Object.keys(S.badges).length} / ${BADGES.length} odznakov</span></div></div>
+  <button class="big" style="background:var(--g2)" onclick="go('daily')"><div class="ico">${dailyDone?'✅':'☀️'}</div><div><b>Denná výzva</b><small>${dailyDone?'Dnes splnené – príď zajtra!':'5 otázok · dvojnásobné XP'}</small></div><span class="arrow">›</span></button>
+  <button class="big" style="background:var(--g1)" onclick="go('testpick')"><div class="ico">📝</div><div><b>Simulácia Testovania 9</b><small>20 úloh na čas, ako na ostro</small></div><span class="arrow">›</span></button>
+  <div class="sec"><h3>🎮 Hry</h3><span onclick="go('games')" style="cursor:pointer">všetky ›</span></div>
+  <div class="hscroll">${GAMES.map(gameCard).join('')}</div>
+  <div class="sec"><h3>📖 Slovenský jazyk</h3><span>${MODULES.filter(m=>m.s==='sjl').length} tém</span></div>
+  <div class="grid">${MODULES.filter(m=>m.s==='sjl').map(tile).join('')}</div>
+  <div class="sec"><h3>➗ Matematika</h3><span>${MODULES.filter(m=>m.s==='mat').length} tém</span></div>
+  <div class="grid">${MODULES.filter(m=>m.s==='mat').map(tile).join('')}</div>
+  <p class="center muted" style="font-size:12px;margin-top:26px">Úlohy z matematiky sa generujú náhodne – nikdy sa neminú. 💜<br>Instagram @zve_dav_ko</p>`;
+}
+function games(){
+  app.innerHTML=topbar()+`<h1 class="pg">Hry</h1><p class="pgs">Rýchle kolá na tréning reflexov aj hlavy.</p>
+  <div class="grid">${GAMES.map(g=>`<button class="game" style="flex:none;height:170px;background:var(${g[4]})" onclick="go('${g[0]}')"><span class="emo">${g[1]}</span><b>${g[2]}</b><small>${g[3]}</small></button>`).join('')}
+  <div class="card" style="display:flex;flex-direction:column;justify-content:center;gap:6px;font-size:13px">
+   <div>⚡ Blitz rekord: <b>${S.blitzBest}</b></div><div>📈 Graf rekord: <b>${S.graphBest}/10</b></div><div>🧠 Pexeso: <b>${S.pexBest?S.pexBest+' ťahov':'–'}</b></div></div></div>`;
+}
+function testpick(){
+  app.innerHTML=topbar()+`<h1 class="pg">Testovanie 9</h1><p class="pgs">20 úloh, časový limit, výsledky až na konci – presne ako na skutočnom teste.</p>
+  <button class="big" style="background:var(--g5)" onclick="go('test','sjl')"><div class="ico">📖</div><div><b>Slovenský jazyk a literatúra</b><small>20 úloh · 30 minút · rekord ${S.testBest.sjl} %</small></div><span class="arrow">›</span></button>
+  <button class="big" style="background:var(--g1)" onclick="go('test','mat')"><div class="ico">➗</div><div><b>Matematika</b><small>20 úloh · 40 minút · rekord ${S.testBest.mat} %</small></div><span class="arrow">›</span></button>
+  <div class="card" style="margin-top:16px;font-size:14px;line-height:1.5"><b>💡 Tip</b><br>Počas testu nevidíš, či si odpovedal správne. Na konci dostaneš percentá a prehľad chýb s vysvetlením. Pri číselných úlohách píš desatinné čísla s čiarkou alebo bodkou.</div>`;
+}
+function profile(){
+  const acc=S.answered?Math.round(S.correct/S.answered*100):0;
+  app.innerHTML=topbar()+`<h1 class="pg">Profil</h1><p class="pgs">Lv ${lvl()} · ${lvlName()}</p>
+  <div class="stats"><div class="card st"><b>${S.correct}</b><small>správnych</small></div><div class="card st"><b>${acc} %</b><small>presnosť</small></div><div class="card st"><b>${S.streak}🔥</b><small>dní v rade</small></div></div>
+  <div class="sec"><h3>🏅 Odznaky</h3><span>${Object.keys(S.badges).length} / ${BADGES.length}</span></div>
+  <div class="badges">${BADGES.map(b=>`<div class="bdg ${S.badges[b[0]]?'':'lock'}"><div class="e">${b[1]}</div><b>${b[2]}</b><small>${b[3]}</small></div>`).join('')}</div>
+  <div class="sec"><h3>⚙️ Nastavenia</h3></div>
+  <button class="btn ghost" id="snd">${S.sound?'🔊 Zvuky zapnuté':'🔇 Zvuky vypnuté'}</button>
+  <button class="btn ghost" id="rst" style="color:#ff8fa6">Vymazať pokrok</button>`;
+  $('#snd').onclick=()=>{S.sound=!S.sound;save();profile()};
+  let armed=false;$('#rst').onclick=e=>{if(!armed){armed=true;e.target.textContent='Naozaj? Ťukni ešte raz';return}
+    S=Object.assign({},DEF);save();profile()};
+}
+
+/* ============ quiz engine ============ */
+function startModule(id){const m=modById(id);S.tried[id]=1;save();runQuiz({title:m.t,qs:m.gen(),mode:'practice',mod:id})}
+function startDaily(){
+  const qs=shuffle(MODULES).slice(0,5).map(m=>m.gen()[0]);
+  runQuiz({title:'Denná výzva',qs,mode:'daily'})}
+function startTest(subj){
+  const mods=MODULES.filter(m=>m.s===subj);let qs=[];
+  while(qs.length<20){shuffle(mods).forEach(m=>{if(qs.length<20){const g=m.gen();const q=g.find(x=>!qs.some(y=>y.q===x.q));if(q)qs.push(q)}})}
+  runQuiz({title:subj==='sjl'?'Test 9 · SJL':'Test 9 · Matematika',qs:shuffle(qs),mode:'test',subj,time:subj==='sjl'?30*60:40*60})}
+
+function runQuiz(cfg){
+  const {qs,mode}=cfg;let i=0,good=0,streak=0,xp=0;const log=[];let left=cfg.time||0;
+  touchDay();
+  function header(){return `<div class="qhead"><button class="back" onclick="go('home')">✕</button><div class="bar"><i style="width:${i/qs.length*100}%"></i></div>
+    <div class="combo">${mode==='test'?`<span class="clock" id="clk">${clk()}</span>`:(streak>=2?'🔥×'+streak:(i+1)+'/'+qs.length)}</div></div>`}
+  const clk=()=>Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+  if(mode==='test'){timers.push(setInterval(()=>{left--;const c=$('#clk');if(c)c.textContent=clk();if(left<=0){clearTimers();finish(true)}},1000))}
+  function render(){
+    const q=qs[i];
+    app.innerHTML=header()+`<div class="qcard"><span class="qtag">${q.tag||cfg.title}</span><div class="qtext">${q.q}</div>${q.sub?`<div class="qsub">${q.sub}</div>`:''}${q.svg||''}
+     ${q.type==='mc'?`<div class="opts ${q.two&&q.opts.every(o=>o.length<22)?'two':''}">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join('')}</div>`
+      :`<div class="numrow"><button class="back" id="pm" style="height:auto;width:52px;font-size:22px;font-weight:800">±</button><input class="num" id="ni" inputmode="decimal" autocomplete="off" placeholder="?">${q.unit?`<span class="unit">${q.unit}</span>`:''}</div><button class="btn" id="chk">Overiť</button>`}
+     <div id="fb"></div></div>`;
+    if(q.type==='mc'){app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(q.opts[+b.dataset.k],b))}
+    else{const inp=$('#ni');setTimeout(()=>inp.focus(),60);const sub=()=>{if(inp.value.trim()==='')return;answer(inp.value,inp)};$('#pm').onclick=()=>{inp.value=inp.value.startsWith('-')?inp.value.slice(1):'-'+inp.value;inp.focus()};$('#chk').onclick=sub;inp.onkeydown=e=>{if(e.key==='Enter')sub()}}
+  }
+  function isRight(q,v){if(q.type==='mc')return v===q.ans;const n=parseFloat(String(v).replace(',','.').replace('−','-').replace(/\s/g,''));return !isNaN(n)&&Math.abs(n-q.ans)<0.011}
+  function answer(v,el){
+    const q=qs[i];const ok=isRight(q,v);S.answered++;
+    if(ok){good++;streak++;S.correct++;const g=(10+Math.min(streak,5)*2)*(mode==='daily'?2:1);xp+=g}else streak=0;
+    log.push({q,v,ok});save();
+    if(mode==='test'){i++;i<qs.length?render():finish();return}
+    ok?sOk():sBad();
+    if(q.type==='mc'){app.querySelectorAll('.opt').forEach(b=>{const o=q.opts[+b.dataset.k];b.disabled=true;
+      if(o===q.ans)b.classList.add('ok');else if(b===el)b.classList.add('bad');else b.classList.add('dim')})}
+    else{el.disabled=true;el.classList.add(ok?'ok':'bad');$('#chk').remove();$('#pm').disabled=true}
+    $('#fb').innerHTML=`<div class="explain ${ok?'ok':'bad'}"><b class="h">${ok?pick(['Výborne! ✨','Presne tak! 🎯','Paráda! 🔥','Správne! 💪']):'Nie celkom 🙃 Správne: '+(q.type==='mc'?q.ans:fmt(q.ans)+(q.unit?' '+q.unit:''))}</b>${q.explain||''}</div>
+      <button class="btn" id="nx">${i+1<qs.length?'Ďalej →':'Výsledky'}</button>`;
+    $('#nx').onclick=()=>{i++;i<qs.length?render():finish()};
+    $('#nx').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  function finish(timeout){
+    clearTimers();
+    const pct=Math.round(good/qs.length*100);const st=pct>=90?3:pct>=70?2:pct>=50?1:0;
+    if(mode==='test')xp=good*15;
+    addXP(xp);
+    if(cfg.mod){S.best[cfg.mod]=Math.max(S.best[cfg.mod]||0,pct);if(good===qs.length)badge('perfekt')}
+    if(mode==='test'){S.testBest[cfg.subj]=Math.max(S.testBest[cfg.subj]||0,pct);if(pct>=90)badge('test90')}
+    if(mode==='daily'){S.daily=todayStr();badge('daily')}
+    save();checkGlobalBadges();
+    if(pct>=70){confetti();sWin()}
+    const msg=pct>=90?'Si pripravený/á ako málokto! 🏆':pct>=70?'Veľmi dobre, ešte kúsok! 💪':pct>=50?'Dobrý základ, pokračuj v tréningu.':'Nevadí – každé kolo ťa posúva. 🌱';
+    $('#nav').style.display='none';
+    app.innerHTML=`<div class="qhead"><button class="back" onclick="go('home')">✕</button><div style="flex:1;font-weight:800">${cfg.title}</div></div>
+     <div class="card result">${timeout?'<div class="muted" style="margin-bottom:8px">⏰ Čas vypršal</div>':''}<div class="score">${pct} %</div>
+     <div class="stars">${[1,2,3].map(k=>`<span class="${k<=st?'':'off'}">⭐</span>`).join('')}</div>
+     <div style="font-weight:700">${good} z ${qs.length} správne</div><div class="muted" style="margin-top:4px">${msg}</div>
+     <div class="xpgain">+${xp} XP</div></div>
+     <div style="display:flex;gap:8px;margin-top:4px"><button class="btn ghost" onclick="go('home')">Domov</button>
+     ${mode==='daily'?'':`<button class="btn" id="again">Znova</button>`}</div>
+     ${mode==='test'?`<div class="review"><div class="sec" style="margin-left:0"><h3>Prehľad odpovedí</h3></div>${log.map((l,k)=>`<div class="rv ${l.ok?'okk':'badd'}"><b>${k+1}.</b> ${l.q.q.replace(/<svg[\s\S]*<\/svg>/,'')} ${l.q.sub?'<span class="muted">('+l.q.sub+')</span>':''}
+       <div class="a">${l.ok?'✅ '+esc(l.v):'❌ tvoja: '+esc(l.v)+' · správne: <b style="color:#22e3a1">'+(l.q.type==='mc'?l.q.ans:fmt(l.q.ans))+'</b>'}</div>${l.ok?'':`<div class="a">${l.q.explain||''}</div>`}</div>`).join('')}
+       ${qs.slice(log.length).map((q,k)=>`<div class="rv badd"><b>${log.length+k+1}.</b> ${q.q.replace(/<svg[\s\S]*<\/svg>/,'')} <div class="a">⏰ nestihnuté · správne: <b>${q.type==='mc'?q.ans:fmt(q.ans)}</b></div></div>`).join('')}</div>`:''}`;
+    const a=$('#again');if(a)a.onclick=()=>mode==='test'?go('test',cfg.subj):go('quiz',cfg.mod);
+  }
+  render();
+}
+
+/* ============ GAME: Graf Hunter ============ */
+function graphGame(){
+  let round=0,score=0;const R=10;$('#nav').style.display='none';
+  const KS=[-3,-2,-1,-0.5,0.5,1,2,3];
+  const fk=(k,q)=>{let s=k===1?'x':k===-1?'−x':k===.5?'½x':k===-.5?'−½x':M(k)+'x';if(q)s+=T(q);return 'y = '+s};
+  function next(){
+    if(round>=R)return end();
+    const k=pick(KS),q=ri(-4,4);const ans=fk(k,q);
+    const cand=[fk(-k,q),fk(k,-q||q+2),fk(k,q+pick([-2,-1,1,2])),fk(pick(KS.filter(x=>x!==k&&x!==-k)),q),fk(-k,-q||1)];
+    const opts=shuffle([ans,...shuffle([...new Set(cand.filter(c=>c!==ans))]).slice(0,3)]);
+    const S_=25,cx=150,P=(x,y)=>[cx+x*S_,cx-y*S_];
+    let grid='';for(let v=-6;v<=6;v++){const p=cx+v*S_;grid+=`<line class="gl" x1="${p}" y1="0" x2="${p}" y2="300"/><line class="gl" x1="0" y1="${p}" x2="300" y2="${p}"/>`;
+      if(v&&v%2===0&&Math.abs(v)<6)grid+=`<text x="${p}" y="${cx+12}" text-anchor="middle">${M(v)}</text><text x="${cx-5}" y="${cx-v*S_+3}" text-anchor="end">${M(v)}</text>`}
+    const [x1,y1]=P(-7,k*-7+q),[x2,y2]=P(7,k*7+q);
+    app.innerHTML=`<div class="qhead"><button class="back" onclick="go('games')">✕</button><div class="bar"><i style="width:${round/R*100}%"></i></div><div class="combo">${score}/${round}</div></div>
+     <svg class="graph" viewBox="0 0 300 300"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#ff4d8d"/><stop offset="1" stop-color="#ffb84d"/></linearGradient></defs>
+     ${grid}<line class="ax" x1="0" y1="${cx}" x2="300" y2="${cx}"/><line class="ax" x1="${cx}" y1="0" x2="${cx}" y2="300"/>
+     <text x="292" y="${cx-6}" style="fill:#eef0ff;font-size:11px">x</text><text x="${cx+6}" y="11" style="fill:#eef0ff;font-size:11px">y</text>
+     <line class="ln" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><circle cx="${cx}" cy="${cx-q*S_}" r="5" fill="#ffd84d"/></svg>
+     <p class="center muted" style="margin:10px 0 0;font-size:13px">Ktorá rovnica patrí k priamke? (žltý bod = priesečník s osou y)</p>
+     <div class="opts two">${opts.map(o=>`<button class="opt" style="text-align:center;font-size:17px">${o}</button>`).join('')}</div><div id="fb"></div>`;
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const ok=b.textContent===ans;round++;if(ok){score++;sOk();S.correct++;addXP(12)}else sBad();S.answered++;save();
+      app.querySelectorAll('.opt').forEach(x=>{x.disabled=true;x.classList.add(x.textContent===ans?'ok':x===b?'bad':'dim')});
+      $('#fb').innerHTML=`<div class="explain ${ok?'ok':'bad'}"><b class="h">${ok?'Trafa! 🎯':'Správne: '+ans}</b>q = ${M(q)} (priamka pretína os y v bode ${M(q)}), k = ${String(k).replace('.',',')} (${k>0?'rastie':'klesá'}${Math.abs(k)!==1?', o '+String(Math.abs(k)).replace('.',',')+' na 1 krok doprava':''}).</div>`;
+      timers.push(setTimeout(next,ok?1100:2300))});
+  }
+  function end(){S.graphBest=Math.max(S.graphBest,score);if(score===R)badge('graf10');save();checkGlobalBadges();if(score>=7){confetti();sWin()}
+    app.innerHTML=`<div class="card result"><div style="font-size:54px">📈</div><div class="score">${score}/${R}</div><div class="muted" style="margin-top:8px">Rekord: ${S.graphBest}/10</div></div>
+    <div style="display:flex;gap:8px"><button class="btn ghost" onclick="go('games')">Hry</button><button class="btn" onclick="go('graph')">Znova</button></div>`}
+  next();
+}
+
+/* ============ GAME: Pexeso ============ */
+function pexesoGame(){
+  $('#nav').style.display='none';
+  const seen=new Set();const pairs=shuffle(DIELA).filter(d=>!seen.has(d[0])&&seen.add(d[0])).slice(0,6);
+  const short=a=>a.replace('Pavol Országh ','').replace('Božena Slančíková-','').replace(/^(\S+\s)+(?=\S+$)/,m=>m.split(' ')[0][0]+'. ');
+  let cards=shuffle(pairs.flatMap((p,k)=>[{k,t:short(p[0]),c:'au'},{k,t:p[1],c:'wk'}]));
+  let open=[],moves=0,matched=0,lock=false,t0=Date.now();
+  app.innerHTML=`<div class="qhead"><button class="back" onclick="go('games')">✕</button><div style="flex:1;font-weight:800">Pexeso · autor ↔ dielo</div><div class="combo" id="mv">0 ťahov</div></div>
+   <div class="pex">${cards.map((c,i)=>`<div class="pc" data-i="${i}"><div class="fr">📖</div><div class="bk ${c.c}">${esc(c.t)}</div></div>`).join('')}</div>
+   <p class="center muted" style="font-size:12.5px;margin-top:12px"><span style="color:#a99bff">■</span> autor &nbsp; <span style="color:#ff4d8d">■</span> dielo</p>`;
+  app.querySelectorAll('.pc').forEach(el=>el.onclick=()=>{
+    const i=+el.dataset.i;if(lock||el.classList.contains('f'))return;el.classList.add('f');tone([520],.05);open.push([i,el]);
+    if(open.length===2){moves++;$('#mv').textContent=moves+(moves===1?' ťah':moves<5?' ťahy':' ťahov');const [[a,ea],[b,eb]]=open;open=[];
+      if(cards[a].k===cards[b].k&&cards[a].c!==cards[b].c){ea.classList.add('m');eb.classList.add('m');matched++;sOk();
+        if(matched===6)timers.push(setTimeout(end,600))}
+      else{lock=true;timers.push(setTimeout(()=>{ea.classList.remove('f');eb.classList.remove('f');lock=false},900))}}});
+  function end(){const s=Math.round((Date.now()-t0)/1000);S.pexBest=S.pexBest?Math.min(S.pexBest,moves):moves;if(moves<=16)badge('pexeso');addXP(Math.max(20,80-moves*3));save();checkGlobalBadges();confetti();sWin();
+    app.innerHTML=`<div class="card result"><div style="font-size:54px">🧠</div><div class="score">${moves}</div><div style="font-weight:700">ťahov · ${s} s</div><div class="muted" style="margin-top:6px">Najlepšie: ${S.pexBest} ťahov</div>
+    <div class="review">${pairs.map(p=>`<div class="rv"><b>${esc(p[0])}</b> – <i>${esc(p[1])}</i></div>`).join('')}</div></div>
+    <div style="display:flex;gap:8px"><button class="btn ghost" onclick="go('games')">Hry</button><button class="btn" onclick="go('pexeso')">Znova</button></div>`}
+}
+
+/* ============ GAME: Triedička ============ */
+const SORTSETS=[
+ {t:'Slovesný vid',bins:['dokonavé','nedokonavé'],items:[['napísať',0],['písať',1],['prečítať',0],['čítať',1],['skočiť',0],['skákať',1],['urobiť',0],['robiť',1],['kúpiť',0],['kupovať',1],['zjesť',0],['jesť',1],['povedať',0],['hovoriť',1]]},
+ {t:'Ohybné či neohybné?',bins:['ohybné','neohybné'],items:[['stôl',0],['krásny',0],['my',0],['päť',0],['behať',0],['rýchlo',1],['na',1],['a',1],['nech',1],['haló',1],['ktorý',0],['včera',1],['druhý',0],['bez',1],['čítal',0],['tam',1],['tvoj',0],['ach',1]]},
+ {t:'Druh prídavného mena',bins:['akostné','vzťahové','privlastňovacie'],items:[['veľký',0],['pekný',0],['múdry',0],['rýchly',0],['drevený',1],['ranný',1],['školský',1],['slovenský',1],['otcov',2],['mamin',2],['Petrov',2],['sestrin',2],['zlatý (prsteň)',1],['smutný',0],['bratov',2]]},
+ {t:'Spojka, predložka, či častica?',bins:['spojka','predložka','častica'],items:[['lebo',0],['že',0],['keď',0],['ale',0],['aby',0],['na',1],['pod',1],['bez',1],['kvôli',1],['pri',1],['nech',2],['vraj',2],['azda',2],['áno',2],['asi',2]]},
+];
+function sorterGame(){
+  $('#nav').style.display='none';
+  const set=pick(SORTSETS);const items=shuffle(set.items).slice(0,12);let i=0,score=0,lives=3,tmr;
+  const cols=['--g1','--g2','--g3'];
+  function render(){
+    if(i>=items.length||lives<=0)return end();
+    const [w]=items[i];
+    app.innerHTML=`<div class="qhead"><button class="back" onclick="go('games')">✕</button><div style="flex:1;font-weight:800">${set.t}</div><div class="hearts">${'❤️'.repeat(lives)}${'🖤'.repeat(3-lives)}</div></div>
+     <div class="center muted" style="font-size:13px">${i+1} / ${items.length} · skóre ${score}</div>
+     <div class="sortcard">${esc(w)}</div><div class="timer"><i id="tb" style="width:100%"></i></div>
+     <div class="bins" style="grid-template-columns:repeat(${set.bins.length},1fr)">${set.bins.map((b,k)=>`<button class="bin" style="background:var(${cols[k]})" data-k="${k}">${b}</button>`).join('')}</div>`;
+    const T0=Date.now(),D=6000;tmr=setInterval(()=>{const p=1-(Date.now()-T0)/D;const tb=$('#tb');if(tb)tb.style.width=Math.max(0,p*100)+'%';if(p<=0){clearInterval(tmr);judge(-1)}},50);timers.push(tmr);
+    app.querySelectorAll('.bin').forEach(b=>b.onclick=()=>{clearInterval(tmr);judge(+b.dataset.k,b)});
+  }
+  function judge(k,btn){const ok=k===items[i][1];S.answered++;
+    if(ok){score++;S.correct++;sOk();addXP(8)}else{lives--;sBad()}save();
+    app.querySelectorAll('.bin').forEach(b=>{b.disabled=true;if(+b.dataset.k===items[i][1])b.style.boxShadow='0 0 0 3px #22e3a1';else if(b===btn)b.style.opacity=.35});
+    const sc=$('.sortcard');sc.style.borderColor=ok?'#22e3a1':'#ff5577';if(!ok)sc.style.animation='shake .35s';
+    i++;timers.push(setTimeout(render,ok?450:1100))}
+  function end(){if(score===items.length)badge('triedic');save();checkGlobalBadges();if(score>=9){confetti();sWin()}
+    app.innerHTML=`<div class="card result"><div style="font-size:54px">🗂️</div><div class="score">${score}/${items.length}</div><div class="muted" style="margin-top:6px">${lives<=0?'Došli životy 💔':'Kolo dokončené!'}</div>
+     <div class="review">${items.map(([w,b])=>`<div class="rv"><b>${esc(w)}</b> → ${set.bins[b]}</div>`).join('')}</div></div>
+     <div style="display:flex;gap:8px"><button class="btn ghost" onclick="go('games')">Hry</button><button class="btn" onclick="go('sorter')">Ďalšia sada</button></div>`}
+  render();
+}
+
+/* ============ GAME: Čiarkový sniper ============ */
+const COMMAS=[
+ ['Viem že zajtra prídeš.',[0],'Pred spojkou že (vedľajšia veta predmetová).'],
+ ['Keď prišla jar sneh sa roztopil.',[2],'Vedľajšia veta na začiatku sa oddeľuje čiarkou.'],
+ ['Kniha ktorú mi požičal je super.',[0,3],'Vsunutá vedľajšia veta sa oddeľuje z oboch strán.'],
+ ['Chcel som ísť von ale pršalo.',[3],'Pred odporovacou spojkou ale píšeme čiarku.'],
+ ['Peter môj kamarát hrá na gitare.',[0,2],'Prístavok oddeľujeme čiarkami z oboch strán.'],
+ ['Ráno som vstal umyl sa a naraňajkoval sa.',[2],'Pred zlučovacím a čiarku nepíšeme, medzi ostatnými členmi áno.'],
+ ['Neviem či to stihnem.',[0],'Pred spojkou či (vedľajšia veta).'],
+ ['Prídem ak budem mať čas.',[0],'Pred spojkou ak (vedľajšia veta podmienková).'],
+ ['Bol unavený no úlohu dokončil.',[1],'Pred odporovacou spojkou no.'],
+ ['Mama povedala aby sme prišli skôr.',[1],'Pred spojkou aby.'],
+ ['Jablká hrušky a slivky sú zdravé.',[0],'Viacnásobný podmet: čiarka medzi členmi, pred a nie.'],
+ ['Dom v ktorom bývame je starý.',[0,3],'Vsunutá vedľajšia veta prívlastková.'],
+ ['Nielenže prišiel ale priniesol aj darček.',[1],'Pred ale v stupňovacom súvetí.'],
+ ['Bol som doma lebo pršalo.',[2],'Pred spojkou lebo.'],
+ ['Hoci pršalo išli sme na výlet.',[1],'Vedľajšia veta prípustková na začiatku.'],
+ ['Zuzka moja sestra študuje v Košiciach.',[0,2],'Prístavok z oboch strán.'],
+];
+function commaGame(){
+  $('#nav').style.display='none';
+  const set=shuffle(COMMAS).slice(0,8);let i=0,score=0;
+  function render(){
+    if(i>=set.length)return end();
+    const [s,ans,ex]=set[i];const words=s.split(' ');const on=new Set();
+    app.innerHTML=`<div class="qhead"><button class="back" onclick="go('games')">✕</button><div class="bar"><i style="width:${i/set.length*100}%"></i></div><div class="combo">${score}/${i}</div></div>
+     <div class="qcard"><span class="qtag">Čiarkový sniper</span><div class="qsub" style="margin-top:0">Ťukni na medzery, kde patrí čiarka.</div>
+     <div class="sent">${words.map((w,k)=>esc(w)+(k<words.length-1?`<button class="cg" data-k="${k}">·</button>`:'')).join(' ')}</div>
+     <button class="btn" id="chk">Vystreliť 🎯</button><div id="fb"></div></div>`;
+    app.querySelectorAll('.cg').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;on.has(k)?on.delete(k):on.add(k);b.classList.toggle('on');b.textContent=on.has(k)?',':'·';tone([700],.04)});
+    $('#chk').onclick=()=>{
+      const ok=ans.length===on.size&&ans.every(a=>on.has(a));S.answered++;if(ok){score++;S.correct++;sOk();addXP(12)}else sBad();save();
+      app.querySelectorAll('.cg').forEach(b=>{const k=+b.dataset.k;b.disabled=true;const should=ans.includes(k),has=on.has(k);
+        if(should){b.textContent=',';b.classList.add(has?'ok':'miss')}else if(has)b.classList.add('extra')});
+      $('#chk').remove();$('#fb').innerHTML=`<div class="explain ${ok?'ok':'bad'}"><b class="h">${ok?'Zásah! 🎯':'Vedľa 😅'}</b>${ex}</div><button class="btn" id="nx">${i+1<set.length?'Ďalej →':'Výsledky'}</button>`;
+      $('#nx').onclick=()=>{i++;render()}}}
+  function end(){if(score===8)badge('ciarky');save();checkGlobalBadges();if(score>=6){confetti();sWin()}
+    app.innerHTML=`<div class="card result"><div style="font-size:54px">🎯</div><div class="score">${score}/8</div><div class="muted" style="margin-top:6px">${score===8?'Čistý sniper!':'Čiarky v súvetí sú na Testovaní 9 často – trénuj ďalej.'}</div></div>
+    <div style="display:flex;gap:8px"><button class="btn ghost" onclick="go('games')">Hry</button><button class="btn" onclick="go('commas')">Znova</button></div>`}
+  render();
+}
+
+/* ============ GAME: Blitz 60 ============ */
+function blitzGame(){
+  $('#nav').style.display='none';
+  let left=60,score=0,streak=0,cur;
+  function gen(){const t=ri(0,5);
+    if(t===0){const a=ri(11,19),b=ri(2,9);return [`${a} · ${b}`,a*b]}
+    if(t===1){const n=ri(2,15);return [`${n}²`,n*n]}
+    if(t===2){const n=ri(2,15);return [`√${n*n}`,n]}
+    if(t===3){const p=pick([10,20,25,50]),N=pick([40,60,80,120,200,240,300,400]);return [`${p} % z ${N}`,p*N/100]}
+    if(t===4){const x=ri(-9,9),a=ri(2,6),b=ri(1,15);return [`${a}x + ${b} = ${M(a*x+b)}`,x]}
+    const a=ri(-15,15),b=ri(-15,15);return [`${M(a)} ${b<0?'−':'+'} ${Math.abs(b)}`,a+b]}
+  app.innerHTML=`<div class="qhead"><button class="back" onclick="go('games')">✕</button><div style="flex:1;font-weight:800">⚡ Blitz 60</div><div class="combo"><span id="bt">60</span> s</div></div>
+   <div class="timer" style="height:8px"><i id="tb" style="width:100%;background:var(--g4)"></i></div>
+   <div class="blitzbig" style="margin-top:16px">skóre <b id="sc" style="color:#fff;font-size:18px">0</b> <span id="st"></span></div>
+   <div class="blitzq" id="bq"></div>
+   <input class="num" id="bi" inputmode="decimal" autocomplete="off" placeholder="píš výsledok…" style="width:100%;text-align:center">
+   <div style="display:flex;gap:8px;margin-top:10px"><button class="btn ghost" id="minus" style="margin:0">± mínus</button><button class="btn ghost" id="skip" style="margin:0">Preskočiť ›</button></div>
+   <p class="center muted" style="font-size:12px;margin-top:12px">Správny výsledok sa potvrdí sám. Rovnica → napíš x.</p>`;
+  const inp=$('#bi');
+  function next(){cur=gen();$('#bq').textContent=cur[0];inp.value='';inp.classList.remove('ok','bad');inp.focus()}
+  inp.oninput=()=>{const v=parseFloat(inp.value.replace(',','.').replace('−','-'));
+    if(!isNaN(v)&&Math.abs(v-cur[1])<0.01){score++;streak++;S.correct++;S.answered++;sOk();$('#sc').textContent=score;$('#st').textContent=streak>=3?'🔥×'+streak:'';inp.classList.add('ok');timers.push(setTimeout(next,120))}};
+  $('#skip').onclick=()=>{streak=0;$('#st').textContent='';S.answered++;sBad();next()};
+  $('#minus').onclick=()=>{inp.value=inp.value.startsWith('-')?inp.value.slice(1):'-'+inp.value;inp.focus();inp.oninput()};
+  next();
+  timers.push(setInterval(()=>{left--;$('#bt').textContent=left;$('#tb').style.width=left/60*100+'%';if(left<=0){clearTimers();end()}},1000));
+  function end(){const rec=score>S.blitzBest;S.blitzBest=Math.max(S.blitzBest,score);if(score>=20)badge('blitz20');addXP(score*5);save();checkGlobalBadges();if(rec||score>=15){confetti();sWin()}
+    app.innerHTML=`<div class="card result"><div style="font-size:54px">⚡</div><div class="score">${score}</div><div style="font-weight:700">${rec?'Nový rekord! 🏆':'Rekord: '+S.blitzBest}</div><div class="xpgain">+${score*5} XP</div></div>
+    <div style="display:flex;gap:8px"><button class="btn ghost" onclick="go('games')">Hry</button><button class="btn" onclick="go('blitz')">Znova</button></div>`}
+}
+
+/* boot */
+go('home');
+</script>
+</body>
+</html>

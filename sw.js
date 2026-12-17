@@ -1,6 +1,6 @@
 // Zvedavko – offline režim. Pri novej verzii appky zvýšte číslo verzie.
 const V = 'zvedavko-v3';
-const SHELL = ['./', './index.html'];
+const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -29,7 +29,8 @@ self.addEventListener('fetch', e => {
           caches.open(V).then(c => c.put(req, copy));
         }
         return res;
-      }).catch(() => caches.match(req, { ignoreSearch: true }).then(hit => hit || caches.match('./index.html')))
+      }).catch(() => caches.match(req, { ignoreSearch: true }).then(hit => hit ||
+        (/\/(index\.html)?$/.test(url.pathname) ? caches.match('./index.html') : Response.error())))
     );
     return;
   }
